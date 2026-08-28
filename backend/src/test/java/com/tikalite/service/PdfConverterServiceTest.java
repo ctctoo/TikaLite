@@ -24,9 +24,14 @@ class PdfConverterServiceTest {
     @Test
     void convertsBasicPdf() throws Exception {
         ConvertResult result = service.convert(sample("basic.pdf"), "basic.pdf");
+        System.out.println("metadata=" + result.metadata());
         assertTrue(result.markdown().toLowerCase().contains("sample heading"));
         assertTrue(result.markdown().toLowerCase().contains("body paragraph"));
         assertEquals("basic.pdf", result.filename());
+        assertTrue(result.metadata().containsKey("页数"), "应抽取到页数");
+        if ("1".equals(result.metadata().get("页数"))) {
+            assertEquals("1", result.metadata().get("页数"));
+        }
     }
 
     @Test

@@ -4,6 +4,7 @@ import com.tikalite.api.ApiException;
 import com.tikalite.markdown.XhtmlToMarkdownHandler;
 import org.apache.tika.Tika;
 import org.apache.tika.metadata.Metadata;
+import org.apache.tika.metadata.PagedText;
 import org.apache.tika.metadata.TikaCoreProperties;
 import org.apache.tika.parser.ParseContext;
 import org.springframework.stereotype.Service;
@@ -34,7 +35,7 @@ public class PdfConverterService {
         putIfPresent(result, "标题", meta.get(TikaCoreProperties.TITLE));
         putIfPresent(result, "作者", meta.get(TikaCoreProperties.CREATOR));
         putIfPresent(result, "创建时间", meta.get(TikaCoreProperties.CREATED));
-        putIfPresent(result, "页数", meta.get("PAGES"));
+        putIfPresent(result, "页数", meta.get(PagedText.N_PAGES));
         return result;
     }
 
