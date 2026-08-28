@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+.markdown h1, .markdown h2, .markdown h3 { font-weight: 600; margin: .8rem 0 .4rem; }
+.markdown h1 { font-size: 1.4rem; }
+.markdown h2 { font-size: 1.2rem; }
+.markdown h3 { font-size: 1.05rem; }
+.markdown p { margin: .4rem 0; line-height: 1.7; }
+.markdown ul, .markdown ol { padding-left: 1.4rem; margin: .4rem 0; list-style: disc; }
+.markdown ol { list-style: decimal; }
+.markdown table { border-collapse: collapse; margin: .5rem 0; }
+.markdown th, .markdown td { border: 1px solid #cbd5e1; padding: .25rem .6rem; }
+.markdown code { background: #f1f5f9; padding: 0 .25rem; border-radius: .25rem; }
+.markdown a { color: #2563cc; text-decoration: underline; }
