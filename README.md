@@ -122,8 +122,43 @@ java -jar backend/target/tikalite-backend-0.1.0.jar
 ├── backend/                # Spring Boot 后端 + 打包配置
 │   └── src/main/resources/static/   # 由前端构建产物拷贝而来（随 jar 分发）
 ├── frontend/               # React + Vite 前端
+├── desktop/                # Electron 桌面版（独立窗口，不依赖浏览器）
 ├── scripts/
 │   ├── gen-sample-pdf.mjs  # 生成测试样本 PDF
 │   └── copy-dist.mjs       # 将 frontend/dist 拷贝到静态资源目录
 └── README.md
 ```
+
+## 桌面版（Electron，独立窗口）
+
+`desktop/` 提供一个 Electron 包装：启动内嵌的 Spring Boot 后端（捆绑 JRE），并用
+Chromium 窗口加载本应用，**无需浏览器、无需安装 Java**。打包产物是单文件夹 / 单 zip。
+
+### 构建桌面版
+
+```bash
+cd desktop
+npm install                 # 安装 electron（首次需联网下载 Chromium）
+powershell -ExecutionPolicy Bypass -File download-jre.ps1   # 下载并解压 Temurin JRE 到 desktop/jre
+npm run build-portable      # 组装独立应用到 desktop/dist/TikaLite，并打包 desktop/dist/TikaLite-Portable.zip
+```
+
+构建完成后：
+
+- `desktop/dist/TikaLite/TikaLite.exe` —— 双击即可启动桌面窗口。
+- `desktop/dist/TikaLite-Portable.zip` —— 可拷贝到任意 Windows 机器解压运行。
+
+> 说明：打包过程把 `node_modules/electron/dist` 的运行时、`desktop/jre`（JRE）、
+> `tikalite-backend-0.1.0.jar` 与应用文件（`main.js` 等）一并放入
+> `dist/TikaLite/resources/`。运行时 `main.js` 通过 `process.resourcesPath` 定位
+> JRE 与 jar 并后台拉起服务，窗口加载 `http://localhost:8080`。
+> 若已存在 `backend/target/tikalite-backend-0.1.0.jar`，会直接复用；否则 `build-portable`
+> 会先执行 `mvn package` 生成。
+>
+> 也可尝试官方 `electron-builder`（`npm run dist`）生成安装包；但其在部分 Windows
+> 环境因 `winCodeSign` 解压符号链接权限问题可能失败，故默认推荐 `build-portable`。
+
+### 运行桌面版
+
+直接双击 `TikaLite.exe`；窗口打开即为应用界面，关闭窗口会同时停止内嵌的后端服务。
+

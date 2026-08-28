@@ -1,0 +1,38 @@
+{
+  "name": "tikalite-desktop",
+  "version": "0.1.0",
+  "description": "TikaLite 桌面版（PDF 转 Markdown）",
+  "main": "main.js",
+  "author": "TikaLite",
+  "scripts": {
+    "start": "electron .",
+    "download-jre": "powershell -ExecutionPolicy Bypass -File download-jre.ps1",
+    "copy-jar": "node copy-jar.mjs",
+    "build-portable": "powershell -ExecutionPolicy Bypass -File build-portable.ps1",
+    "dist": "node copy-jar.mjs && electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^31.6.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.tikalite.desktop",
+    "productName": "TikaLite",
+    "copyright": "TikaLite",
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "jre", "to": "jre" },
+      { "from": "tikalite-backend-0.1.0.jar", "to": "tikalite-backend-0.1.0.jar" }
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "TikaLite-Portable.exe"
+    }
+  }
+}
