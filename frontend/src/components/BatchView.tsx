@@ -13,7 +13,8 @@ export default function BatchView() {
     if (!files.length) return;
     setLoading(true); setError(''); setResults(null);
     try {
-      setResults(await convertBatch(files));
+      const env = await convertBatch(files);
+      setResults(env.data);
     } catch (e) {
       setError((e as Error).message);
     } finally {

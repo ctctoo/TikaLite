@@ -9,11 +9,14 @@ export default function SingleView() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [hint, setHint] = useState('');
 
   const handle = async (f: File) => {
-    setFile(f); setResult(null); setError(''); setLoading(true);
+    setFile(f); setResult(null); setError(''); setHint(''); setLoading(true);
     try {
-      setResult(await convertOne(f));
+      const env = await convertOne(f);
+      setResult(env.data);
+      setHint(env.data.markdown.trim() === '' && env.message !== 'ok' ? env.message : '');
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -32,6 +35,7 @@ export default function SingleView() {
     <div className="flex flex-col gap-4">
       <DropZone hint="拖拽或点击上传 PDF（≤ 50MB）" onFiles={(fs) => handle(fs[0])} />
       {error && <p className="rounded-lg bg-red-50 px-4 py-2 text-red-600">{error}</p>}
+      {hint && <p className="rounded-lg bg-amber-50 px-4 py-2 text-amber-700">{hint}</p>}
       {loading && <p className="text-slate-500">转换中…</p>}
       {file && result && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
